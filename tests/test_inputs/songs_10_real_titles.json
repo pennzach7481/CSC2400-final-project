@@ -1,0 +1,65 @@
+{
+ "_source": "Sample data written by Claude (Anthropic) on November 28, 2026. Titles are real songs, but BPM, key (0-11), and energy (0-1) are approximations from memory, not measured values.",
+ "songs": [
+  {
+   "title": "Blinding Lights - The Weeknd",
+   "bpm": 171,
+   "key": 1,
+   "energy": 0.8
+  },
+  {
+   "title": "Levitating - Dua Lipa",
+   "bpm": 103,
+   "key": 6,
+   "energy": 0.83
+  },
+  {
+   "title": "Shape of You - Ed Sheeran",
+   "bpm": 96,
+   "key": 1,
+   "energy": 0.65
+  },
+  {
+   "title": "Uptown Funk - Bruno Mars",
+   "bpm": 115,
+   "key": 0,
+   "energy": 0.61
+  },
+  {
+   "title": "Billie Jean - Michael Jackson",
+   "bpm": 117,
+   "key": 11,
+   "energy": 0.65
+  },
+  {
+   "title": "Mr. Brightside - The Killers",
+   "bpm": 148,
+   "key": 1,
+   "energy": 0.92
+  },
+  {
+   "title": "Someone Like You - Adele",
+   "bpm": 67,
+   "key": 9,
+   "energy": 0.38
+  },
+  {
+   "title": "Sunflower - Post Malone",
+   "bpm": 90,
+   "key": 2,
+   "energy": 0.48
+  },
+  {
+   "title": "Don't Start Now - Dua Lipa",
+   "bpm": 124,
+   "key": 11,
+   "energy": 0.79
+  },
+  {
+   "title": "bad guy - Billie Eilish",
+   "bpm": 135,
+   "key": 7,
+   "energy": 0.43
+  }
+ ]
+}

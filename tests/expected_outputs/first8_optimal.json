@@ -1,0 +1,14 @@
+{
+ "input": "songs_10_real_titles.json (first 8 songs)",
+ "optimal_cost": 236.0,
+ "optimal_order": [
+  "Blinding Lights - The Weeknd",
+  "Mr. Brightside - The Killers",
+  "Levitating - Dua Lipa",
+  "Billie Jean - Michael Jackson",
+  "Uptown Funk - Bruno Mars",
+  "Shape of You - Ed Sheeran",
+  "Sunflower - Post Malone",
+  "Someone Like You - Adele"
+ ]
+}
