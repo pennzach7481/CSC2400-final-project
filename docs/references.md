@@ -13,6 +13,8 @@
   Used for: the description of exhaustive search.
 - GeeksforGeeks, "Genetic Algorithms". https://www.geeksforgeeks.org/dsa/genetic-algorithms/
   Used for: the background on the genetic algorithm.
+- Matplotlib, "matplotlib.pyplot.plot". https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html 
+  Used for: the creation of the expermiments.py file.
 
 ## Libraries
 
