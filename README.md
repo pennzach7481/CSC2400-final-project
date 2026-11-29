@@ -25,7 +25,7 @@ optimum improve the solution?
 | Member | Responsibility |
 |---|---|
 | Angel Moncayo | Brute force algorithm |
-| Zach Penn | Local search algorithm, experiment scripts |
+| Zach Penn | Local search algorithm |
 | Anderson Jones | Genetic algorithm |
 
 ## Algorithms
