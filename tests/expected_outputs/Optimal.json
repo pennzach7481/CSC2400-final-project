@@ -1,5 +1,5 @@
 {
- "input": "songs_10_real_titles.json (first 8 songs)",
+ "input": "songs_10_real_titles.json",
  "optimal_cost": 104.0,
  "optimal_order": [
   "Blinding Lights - The Weeknd",
