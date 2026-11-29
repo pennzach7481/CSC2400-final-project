@@ -16,6 +16,7 @@ BRUTE_FORCE_MAX = 9 #the time complexity increase makes it not worth it
 TRIALS = 10 #number of trial used to get averages
 RESTARTS = 5 #for local search
 
+#import data and get the cost
 def load_songs(filename):
     path = Path(__file__).parent.parent / "tests" / "test_inputs" / filename
     with open(path) as f:
@@ -25,16 +26,8 @@ def load_songs(filename):
     if isinstance(data, dict):
         data = data["songs"]
 
-    songs = []
-    for item in data:
-        title = item.get("title", item.get("name"))
-        bpm = item.get("bpm", item.get("tempo"))
-        key = item.get("key")
-        energy = item.get("energy")
-        if None in (title, bpm, key, energy):
-            raise ValueError(f"Song is missing a field: {item}")
-        songs.append((title, float(bpm), int(key), float(energy)))
-    return songs
+    return [(s.get("title", s.get("name")), float(s.get("bpm", s.get("tempo"))),
+             int(s["key"]), float(s["energy"])) for s in data]
 
 def transition_cost(a, b):
     """How rough the jump is from song a to song b (smaller = smoother)."""
@@ -43,6 +36,8 @@ def transition_cost(a, b):
 def playlist_cost(order):
     """Total cost of a playlist = sum of every song-to-song transition."""
     return sum(transition_cost(order[i], order[i + 1]) for i in range(len(order) - 1))
+
+#Algorithms 
 
 '''
 Brute Force
@@ -76,3 +71,33 @@ def local_search_with_restarts(songs, restarts=RESTARTS):
         if playlist_cost(result) < playlist_cost(best):
             best = result
     return best
+
+ALGORITHMS = {
+    #"Brute force": brute_force,
+    "Local Search":local_search,
+    "Local Search with Restarts":local_search_with_restarts,
+    #"Genetic":genetic,
+}
+
+#experiments
+
+def run_all(all_songs,sizes,trials):
+    rows = []
+    for n in sizes:
+        songs = all_songs[:n] #means songs up to n
+        for name, fn in ALGORITHMS.items(): #fn is for function
+            if name == "Brute force" and n > BRUTE_FORCE_MAX:
+                continue #skip to next algorithm
+            if name == "Brute force":
+                n_trials = 1
+            else:
+                n_trials = trials
+            for t in range(n_trials):
+                random.seed(1000 * n + t) #reproducable randomness
+                start = time.perf_counter()
+                order = fn(songs)
+                secs = time.perf_counter() - start
+                rows.append({"n":n, "algorithm":name, "trial":t, "cost":playlist_cost(order), "seconds": secs})
+            print(f"n={n} {name} done") #prints a done message for each algorithm
+    return rows
+
