@@ -56,9 +56,9 @@ Run every command below **from the repository root** (the folder containing this
 On some systems use `python3` instead of `python`.
 
 ```bash
-python -m src.brute_force.brute_force      # optimal order (uses the first 10 songs of a file)
-python -m src.local_search.local_search    # single run and run with restarts
-python -m src.genetic.genetic              # not implemented yet
+python -m src.brute_force      # optimal order (uses the first 10 songs of a file)
+python -m src.local_search    # single run and run with restarts
+python -m src.genetic             # not implemented yet
 python -m src.run_experiments              # full experiment: CSV + graphs (several minutes)
 python -m unittest discover -s tests -t .  # run the tests
 ```
@@ -77,7 +77,7 @@ Input (`tests/test_inputs/songs_10_real_titles.json`, shortened):
 ]}
 ```
 
-Running `python -m src.local_search.local_search` and entering `songs_10_real_titles.json`:
+Running `python -m src.local_search` and entering `songs_10_real_titles.json`:
 
 ```
 Loaded 10 songs from songs_10_real_titles.json
@@ -129,12 +129,13 @@ is accurate for your own work, and follow the course AI policy.]**
 - **Model/company:** Claude, by Anthropic.
 - **Scope:** Claude helped with debugging and errors found in the local search script.
 Claude created JSONs with example data to use in testing.
+helped with the repository setup
 
 ## Repository Layout
 
 ```
-src/            common.py (shared cost + loader), brute_force/, genetic/, local_search/, run_experiments.py
-tests/          test_algorithms.py, test_inputs/, expected_outputs/
+src/            brute_force.py, genetic.py, local_search.py, run_experiments.py
+tests/          test_inputs/, expected_outputs/
 results/        raw_data/ (CSV), graphs/ (PNG)
 docs/           proposal.md, references.md
 ```
