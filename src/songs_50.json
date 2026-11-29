@@ -1,0 +1,305 @@
+{
+ "_source": "Randomly generated sample data created with Claude (Anthropic) on November 28, 2026. Song titles are invented; BPM, key (0-11), and energy (0-1) are random values, not real measurements.",
+ "songs": [
+  {
+   "title": "Distant Horizon",
+   "bpm": 187,
+   "key": 4,
+   "energy": 0.36
+  },
+  {
+   "title": "Blue Kingdom",
+   "bpm": 122,
+   "key": 11,
+   "energy": 0.47
+  },
+  {
+   "title": "Lucky Storm",
+   "bpm": 144,
+   "key": 1,
+   "energy": 0.54
+  },
+  {
+   "title": "Hollow Storm",
+   "bpm": 117,
+   "key": 10,
+   "energy": 0.56
+  },
+  {
+   "title": "Distant Carousel",
+   "bpm": 99,
+   "key": 5,
+   "energy": 0.83
+  },
+  {
+   "title": "Faded Silhouette",
+   "bpm": 148,
+   "key": 5,
+   "energy": 0.22
+  },
+  {
+   "title": "Wild Fire",
+   "bpm": 77,
+   "key": 5,
+   "energy": 0.99
+  },
+  {
+   "title": "Rusty Garden",
+   "bpm": 169,
+   "key": 10,
+   "energy": 0.09
+  },
+  {
+   "title": "Lucky Dreams",
+   "bpm": 76,
+   "key": 11,
+   "energy": 0.6
+  },
+  {
+   "title": "Winter Machine",
+   "bpm": 145,
+   "key": 11,
+   "energy": 0.64
+  },
+  {
+   "title": "Crystal Horizon",
+   "bpm": 170,
+   "key": 0,
+   "energy": 0.23
+  },
+  {
+   "title": "Sweet Daylight",
+   "bpm": 128,
+   "key": 6,
+   "energy": 0.7
+  },
+  {
+   "title": "Violet Runaway",
+   "bpm": 87,
+   "key": 3,
+   "energy": 0.91
+  },
+  {
+   "title": "Fading Lights",
+   "bpm": 129,
+   "key": 11,
+   "energy": 0.58
+  },
+  {
+   "title": "Cosmic Satellite",
+   "bpm": 92,
+   "key": 4,
+   "energy": 0.62
+  },
+  {
+   "title": "Secret Echo",
+   "bpm": 196,
+   "key": 9,
+   "energy": 0.12
+  },
+  {
+   "title": "Wandering Runaway",
+   "bpm": 90,
+   "key": 10,
+   "energy": 0.79
+  },
+  {
+   "title": "Paper Fever",
+   "bpm": 199,
+   "key": 7,
+   "energy": 0.43
+  },
+  {
+   "title": "Silver Runaway",
+   "bpm": 192,
+   "key": 8,
+   "energy": 0.82
+  },
+  {
+   "title": "Frozen Lights",
+   "bpm": 92,
+   "key": 7,
+   "energy": 0.57
+  },
+  {
+   "title": "Rusty Voyage",
+   "bpm": 192,
+   "key": 4,
+   "energy": 0.09
+  },
+  {
+   "title": "Sweet Voyage",
+   "bpm": 154,
+   "key": 8,
+   "energy": 0.15
+  },
+  {
+   "title": "Midnight Skyline",
+   "bpm": 151,
+   "key": 0,
+   "energy": 0.9
+  },
+  {
+   "title": "Silent Silhouette",
+   "bpm": 165,
+   "key": 7,
+   "energy": 0.98
+  },
+  {
+   "title": "Golden Horizon",
+   "bpm": 197,
+   "key": 3,
+   "energy": 0.16
+  },
+  {
+   "title": "Atomic Carousel",
+   "bpm": 85,
+   "key": 2,
+   "energy": 0.26
+  },
+  {
+   "title": "Wild Lights",
+   "bpm": 122,
+   "key": 5,
+   "energy": 0.03
+  },
+  {
+   "title": "Golden Engine",
+   "bpm": 192,
+   "key": 0,
+   "energy": 0.97
+  },
+  {
+   "title": "Restless Horizon",
+   "bpm": 80,
+   "key": 10,
+   "energy": 0.24
+  },
+  {
+   "title": "Hidden Anthem",
+   "bpm": 127,
+   "key": 8,
+   "energy": 0.42
+  },
+  {
+   "title": "Lonely Fire",
+   "bpm": 167,
+   "key": 6,
+   "energy": 0.47
+  },
+  {
+   "title": "Cosmic Paradise",
+   "bpm": 163,
+   "key": 1,
+   "energy": 0.36
+  },
+  {
+   "title": "Endless Satellite",
+   "bpm": 64,
+   "key": 1,
+   "energy": 0.44
+  },
+  {
+   "title": "Gentle Garden",
+   "bpm": 62,
+   "key": 4,
+   "energy": 0.32
+  },
+  {
+   "title": "Paper Runaway",
+   "bpm": 148,
+   "key": 8,
+   "energy": 0.64
+  },
+  {
+   "title": "Summer Signal",
+   "bpm": 192,
+   "key": 7,
+   "energy": 0.09
+  },
+  {
+   "title": "Wandering Lights",
+   "bpm": 100,
+   "key": 6,
+   "energy": 0.2
+  },
+  {
+   "title": "Lonely Embers",
+   "bpm": 88,
+   "key": 10,
+   "energy": 0.09
+  },
+  {
+   "title": "Thunder Tides",
+   "bpm": 100,
+   "key": 2,
+   "energy": 0.05
+  },
+  {
+   "title": "Golden Monsoon",
+   "bpm": 96,
+   "key": 0,
+   "energy": 0.31
+  },
+  {
+   "title": "Summer Fever",
+   "bpm": 151,
+   "key": 0,
+   "energy": 0.18
+  },
+  {
+   "title": "Hollow Anthem",
+   "bpm": 73,
+   "key": 3,
+   "energy": 0.58
+  },
+  {
+   "title": "Restless Dreams",
+   "bpm": 138,
+   "key": 11,
+   "energy": 0.59
+  },
+  {
+   "title": "Midnight Engine",
+   "bpm": 98,
+   "key": 7,
+   "energy": 0.4
+  },
+  {
+   "title": "Velvet Rain",
+   "bpm": 149,
+   "key": 8,
+   "energy": 0.15
+  },
+  {
+   "title": "Silent Fever",
+   "bpm": 66,
+   "key": 8,
+   "energy": 0.61
+  },
+  {
+   "title": "Crystal Voyage",
+   "bpm": 145,
+   "key": 6,
+   "energy": 0.33
+  },
+  {
+   "title": "Secret Memory",
+   "bpm": 97,
+   "key": 8,
+   "energy": 0.83
+  },
+  {
+   "title": "Silent Monsoon",
+   "bpm": 182,
+   "key": 4,
+   "energy": 0.13
+  },
+  {
+   "title": "Hollow Wildfire",
+   "bpm": 89,
+   "key": 5,
+   "energy": 0.85
+  }
+ ]
+}
