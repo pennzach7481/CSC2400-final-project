@@ -10,9 +10,9 @@ def load_songs(filename):
     Each song in the file should look like:
         {"title": "Song Name", "bpm": 120, "key": 5, "energy": 0.7}
     "name" works instead of "title", and "tempo" works instead of "bpm"
-    (those are the names Spotify's audio features use).
+    Jsons created by Claude.
     """
-    path = Path(__file__).parent / filename  # look in the same folder as this script
+    path = Path(__file__).parent.parent / "tests" / "test_inputs" / filename  # go to the test_inputs directory
     with open(path) as f:
         data = json.load(f)
     # Files can be a plain list of songs, or an object like
