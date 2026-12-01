@@ -56,10 +56,11 @@ Run every command below **from the repository root** (the folder containing this
 On some systems use `python3` instead of `python`.
 
 ```bash
-python -m src.brute_force      # optimal order (uses the first 10 songs of a file)
-python -m src.local_search    # single run and run with restarts
-python -m src.genetic             # not implemented yet
-python -m src.run_experiments              # full experiment: CSV + graphs (several minutes)
+cd src
+python brute_force.py
+python local_search.py
+python genetic.py
+python experiments.py
 python -m unittest discover -s tests -t .  # run the tests
 ```
 
@@ -109,7 +110,7 @@ songs of the 10-song file, which the tests check against.
 
 - **Method:** the first n songs of `songs_100.json` for n = 5–10, 20, 50, 100. Every algorithm
   gets the same inputs. Brute force runs only up to 9 songs (our stopping limit) and once per
-  size because it is deterministic. Randomized algorithms run 30 seeded trials per size and
+  size because it is deterministic. Randomized algorithms run 10 seeded trials per size and
   results are averaged.
 - **Metrics (kept separate):** runtime in seconds (`time.perf_counter`), and solution quality as
   the percentage gap above the best known cost. Up to 9 songs the best known cost is the proven
