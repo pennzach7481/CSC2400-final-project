@@ -5,6 +5,7 @@ import time
 from pathlib import Path
 
 from common import load_songs, playlist_cost
+from brute_force import brute_force
 from local_search import local_search, local_search_with_restarts
 from genetic import run_genetic_algorithm
 from brute_force import brute_force
@@ -73,7 +74,7 @@ def summarize(rows):
                 if len(costs) > 0:
                     avg_costs = sum(costs) / len(costs)
                     avg_time = sum(times) / len(times)
-                    gap = 100 * (avg_costs) - best_known[n] / best_known[n]
+                    gap = 100 * (avg_costs - best_known[n] / best_known[n]
                     summary[(name, n)] = (avg_costs, avg_time, gap)
     return summary
 
