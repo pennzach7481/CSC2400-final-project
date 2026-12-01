@@ -3,7 +3,9 @@ import json
 import random
 import time
 from pathlib import Path
+
 from common import load_songs, playlist_cost
+from local_search import local_search, local_search_with_restarts
 from genetic import run_genetic_algorithm
 
 import matplotlib
@@ -18,67 +20,13 @@ TRIALS = 10 #number of trial used to get averages
 RESTARTS = 5 #for local search
 
 GRAPH_DIR = Path(__file__).parent.parent  / "results" / "graphs"
+RAW_DIR = Path(__file__).parent.parent  / "results" / "raw_data"
 
-#import data and get the cost
-def load_songs(filename):
-    path = Path(__file__).parent.parent / "tests" / "test_inputs" / filename
-    with open(path) as f:
-            data = json.load(f)
-        # Files can be a plain list of songs, or an object like
-        # {"_source": "note about where the data came from", "songs": [...]}
-    if isinstance(data, dict):
-        data = data["songs"]
-
-    return [(s.get("title", s.get("name")), float(s.get("bpm", s.get("tempo"))),
-             int(s["key"]), float(s["energy"])) for s in data]
-
-def transition_cost(a, b):
-    """How rough the jump is from song a to song b (smaller = smoother)."""
-    return abs(a[1] - b[1]) + abs(a[2] - b[2]) + abs(a[3] - b[3]) * 100
-
-def playlist_cost(order):
-    """Total cost of a playlist = sum of every song-to-song transition."""
-    return sum(transition_cost(order[i], order[i + 1]) for i in range(len(order) - 1))
-
-#Algorithms 
-
-'''
-Brute Force
-'''
-
-'''
-Genetic
-'''
-
-def local_search(songs):
-    """Start random, keep swapping two songs while it makes the playlist smoother."""
-    current = songs[:]
-    random.shuffle(current)
-    improved = True
-    while improved:
-        improved = False
-        for i in range(len(current)):
-            for j in range(i + 1, len(current)):
-                neighbor = current[:]
-                neighbor[i], neighbor[j] = neighbor[j], neighbor[i]
-                if playlist_cost(neighbor) < playlist_cost(current):
-                    current = neighbor
-                    improved = True
-    return current
-
-def local_search_with_restarts(songs, restarts=RESTARTS):
-    """Run local search several times from random starts, keep the best."""
-    best = local_search(songs)
-    for _ in range(restarts - 1):
-        result = local_search(songs)
-        if playlist_cost(result) < playlist_cost(best):
-            best = result
-    return best
 
 ALGORITHMS = {
     #"Brute force": brute_force,
     "Local Search":local_search,
-    "Local Search with Restarts":local_search_with_restarts,
+    "Local Search with Restarts":lambda songs: local_search_with_restarts(songs, RESTARTS),
     "Genetic":lambda songs: run_genetic_algorithm(songs)[0],
 }
 
