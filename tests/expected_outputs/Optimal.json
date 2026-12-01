@@ -1,13 +1,13 @@
 {
  "input": "songs_10_real_titles.json",
- "optimal_cost": 104.0,
+ "optimal_cost": 310,
  "optimal_order": [
   "Blinding Lights - The Weeknd",
   "Mr. Brightside - The Killers",
   "bad guy - Billie Eilish",
-  "Don't Start Now - Dua Lipa",
-  "Billie Jean - Michael Jackson",
   "Uptown Funk - Bruno Mars",
+  "Billie Jean - Michael Jackson",
+  "Don't Start Now - Dua Lipa",
   "Levitating - Dua Lipa",
   "Shape of You - Ed Sheeran",
   "Sunflower - Post Malone",
