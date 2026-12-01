@@ -7,6 +7,7 @@ from pathlib import Path
 from common import load_songs, playlist_cost
 from local_search import local_search, local_search_with_restarts
 from genetic import run_genetic_algorithm
+from brute_force import brute_force
 
 import matplotlib
 matplotlib.use("Agg")
@@ -15,7 +16,7 @@ import matplotlib.pyplot as plt
 #settings
 DEFAULT_FILE = "songs_100.json" 
 SIZES = [5, 6, 7, 8, 9, 10, 20, 50, 100]
-BRUTE_FORCE_MAX = 9 #the time complexity increase makes it not worth it
+BRUTE_FORCE_MAX = 10 #the time complexity increase makes it not worth it
 TRIALS = 10 #number of trial used to get averages
 RESTARTS = 5 #for local search
 
@@ -24,7 +25,7 @@ RAW_DIR = Path(__file__).parent.parent  / "results" / "raw_data"
 
 
 ALGORITHMS = {
-    #"Brute force": brute_force,
+    "Brute force": brute_force,
     "Local Search":local_search,
     "Local Search with Restarts":lambda songs: local_search_with_restarts(songs, RESTARTS),
     "Genetic":lambda songs: run_genetic_algorithm(songs)[0],
