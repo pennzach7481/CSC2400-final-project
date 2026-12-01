@@ -1,45 +1,8 @@
-import json
 import random
 import time
-from pathlib import Path
 
+from common import load_songs, playlist_cost
 
-def load_songs(filename):
-    """Read a JSON file and return a list of (title, bpm, key, energy) tuples.
-
-    Each song in the file should look like:
-        {"title": "Song Name", "bpm": 120, "key": 5, "energy": 0.7}
-    "name" works instead of "title", and "tempo" works instead of "bpm"
-    Jsons created by Claude.
-    """
-    path = Path(__file__).parent.parent / "tests" / "test_inputs" / filename  # go to the test_inputs directory
-    with open(path) as f:
-        data = json.load(f)
-    # Files can be a plain list of songs, or an object like
-    # {"_source": "note about where the data came from", "songs": [...]}
-    if isinstance(data, dict):
-        data = data["songs"]
-
-    songs = []
-    for item in data:
-        title = item.get("title", item.get("name"))
-        bpm = item.get("bpm", item.get("tempo"))
-        key = item.get("key")
-        energy = item.get("energy")
-        if None in (title, bpm, key, energy):
-            raise ValueError(f"Song is missing a field: {item}")
-        songs.append((title, float(bpm), int(key), float(energy)))
-    return songs
-
-
-def transition_cost(a, b):
-    """How rough the jump is from song a to song b (smaller = smoother)."""
-    return abs(a[1] - b[1]) + abs(a[2] - b[2]) + abs(a[3] - b[3]) * 100
-
-
-def playlist_cost(order):
-    """Total cost of a playlist = sum of every song-to-song transition."""
-    return sum(transition_cost(order[i], order[i + 1]) for i in range(len(order) - 1))
 
 
 def local_search(songs):
