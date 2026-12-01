@@ -1,7 +1,7 @@
 import random
 import time
 
-from src.common import load_songs, playlist_cost
+from common import load_songs, playlist_cost
 
 def fitness_from_cost(cost):
     #Higher fitness will correspond to a lower transition cost
@@ -17,11 +17,11 @@ def create_initial_population(n, pop_size):
         population.append(perm)
     return population
 
-def tournament_selection(populatoin, costs, tournament_size=3):
+def tournament_selection(population, costs, tournament_size=3):
     #Grab random candidates and pick which one has the lowest cost
     k = min(tournament_size, len(population))
     sampled = random.sample(range(len(population)), k)
-    winner_idx = min(sampled, keys=lambda idx: costs[idx])
+    winner_idx = min(sampled, key=lambda idx: costs[idx])
     return population[winner_idx][:]
 
 def ordered_crossover(parent1, parent2):
@@ -32,7 +32,7 @@ def ordered_crossover(parent1, parent2):
 
     start, end = sorted(random.sample(range(n), 2))
     child = [None] * n
-    child[start : end + 1] = perent1[start : end + 1]
+    child[start : end + 1] = parent1[start : end + 1]
 
     present = set(child[start : end + 1])
     p2_cursor = 0
@@ -48,12 +48,12 @@ def ordered_crossover(parent1, parent2):
 def swap_mutation(chromosome, mutation_rate=0.08):
     #Occasionally swaps two songs to mix things up and avoid getting stuck
     n = len(chromosome)
-    if n >= 2 and random.random() < mutation.rate:
+    if n >= 2 and random.random() < mutation_rate:
         i, j = random.sample(range(n), 2)
         chromosome[i], chromosome[j] = chromosome[j], chromosome[i]
     return chromosome
 
-def run_genetic_algoritm(
+def run_genetic_algorithm(
     songs,
     pop_size=80,
     generations=250,
@@ -91,7 +91,7 @@ def run_genetic_algoritm(
 
         ranked = sorted(zip(costs, population), key=lambda item: item[0])
         elite_total = min(elitism, pop_size)
-        next_popilation = [perm[:] for _, perm in ranked[:elite_total]]
+        next_population = [perm[:] for _, perm in ranked[:elite_total]]
 
         while len(next_population) < pop_size:
             parent1 = tournament_selection(population, costs, tournament_size)
@@ -108,7 +108,7 @@ def run_genetic_algoritm(
         population = next_population
         costs = [evaluate_perm(ind) for ind in population]
 
-        gen_best_idx = min(range(pop_size), key=lambsa i: costs[i])
+        gen_best_idx = min(range(pop_size), key=lambda i: costs[i])
         if costs[gen_best_idx] < best_cost - 1e-9:
             best_cost = costs[gen_best_idx]
             best_perm = population[gen_best_idx][:]
@@ -131,8 +131,8 @@ if __name__ == "__main__":
         except FileNotFoundError:
             print(f"Could not find '{filename}'. Check the name and try again.\n")
 
-    start - time.perf_counter()
-    best_order, best_count, gens_run = run_genetic_algorithm(loaded_songs, seed=42)
+    start = time.perf_counter()
+    best_order, best_cost, gens_run = run_genetic_algorithm(loaded_songs, seed=42)
     elapsed = time.perf_counter() - start
 
     print(f"\nLoaded {len(loaded_songs)} songs from {filename}")
@@ -140,5 +140,3 @@ if __name__ == "__main__":
 
     for position, (title, bpm, key, energy) in enumerate(best_order, 1):
         print(f"{position:>3}. {title:<30} {bpm:>5.0f} bpm key {key:>2} energy {energy:.2f}")
-
-)

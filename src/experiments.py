@@ -3,6 +3,8 @@ import json
 import random
 import time
 from pathlib import Path
+from common import load_songs, playlist_cost
+from genetic import run_genetic_algorithm
 
 import matplotlib
 matplotlib.use("Agg")
@@ -77,7 +79,7 @@ ALGORITHMS = {
     #"Brute force": brute_force,
     "Local Search":local_search,
     "Local Search with Restarts":local_search_with_restarts,
-    #"Genetic":genetic,
+    "Genetic":lambda songs: run_genetic_algorithm(songs)[0],
 }
 
 #experiments
