@@ -74,7 +74,7 @@ def summarize(rows):
                 if len(costs) > 0:
                     avg_costs = sum(costs) / len(costs)
                     avg_time = sum(times) / len(times)
-                    gap = 100 * (avg_costs - best_known[n] / best_known[n]
+                    gap = 100 * (avg_costs - best_known[n]) / best_known[n]
                     summary[(name, n)] = (avg_costs, avg_time, gap)
     return summary
 
