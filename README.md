@@ -106,8 +106,6 @@ songs of the 10-song file, which the tests check against.
 
 ## Experimental Results
 
-*Work in progress.*
-
 - **Method:** the first n songs of `songs_100.json` for n = 5–10, 20, 50, 100. Every algorithm
   gets the same inputs. Brute force runs only up to 10 songs (our stopping limit) and once per
   size because it is deterministic. Randomized algorithms run 10 seeded trials per size and
