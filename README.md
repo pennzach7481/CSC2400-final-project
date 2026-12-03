@@ -109,11 +109,11 @@ songs of the 10-song file, which the tests check against.
 *Work in progress.*
 
 - **Method:** the first n songs of `songs_100.json` for n = 5–10, 20, 50, 100. Every algorithm
-  gets the same inputs. Brute force runs only up to 9 songs (our stopping limit) and once per
+  gets the same inputs. Brute force runs only up to 10 songs (our stopping limit) and once per
   size because it is deterministic. Randomized algorithms run 10 seeded trials per size and
   results are averaged.
 - **Metrics (kept separate):** runtime in seconds (`time.perf_counter`), and solution quality as
-  the percentage gap above the best known cost. Up to 9 songs the best known cost is the proven
+  the percentage gap above the best known cost. Up to 10 songs the best known cost is the proven
   optimum from brute force; beyond that it is the lowest cost any run found, which is not a
   proven optimum.
 - **Where to find results:** `results/raw_data/results.csv` (every trial) and
