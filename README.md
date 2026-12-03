@@ -1,6 +1,6 @@
 # Playlist Ordering: Brute Force vs. Genetic Algorithm vs. Local Search
 
-CSC 2400 — Design of Algorithms, undergraduate research project.
+CSC 2400 — Design of Algorithms.
 
 ## Project Overview
 
