@@ -61,7 +61,7 @@ python brute_force.py
 python local_search.py
 python genetic.py
 python experiments.py
-python -m unittest discover -s tests -t .  # run the tests
+python common.py
 ```
 
 Each program asks for an input file. Type a filename from `tests/test_inputs/`, for example
@@ -78,7 +78,7 @@ Input (`tests/test_inputs/songs_10_real_titles.json`, shortened):
 ]}
 ```
 
-Running `python -m src.local_search` and entering `songs_10_real_titles.json`:
+Running `python .src\local_search` and entering when promted `songs_10_real_titles.json`:
 
 ```
 Loaded 10 songs from songs_10_real_titles.json
@@ -118,7 +118,8 @@ songs of the 10-song file, which the tests check against.
   proven optimum.
 - **Where to find results:** `results/raw_data/results.csv` (every trial) and
   `results/graphs/` (`runtime_vs_size.png`, `quality_vs_size.png`), created by
-  `python -m src.run_experiments`.
+  `python .\src\experiments.py`.
+  Also have `charted_results.png` in `results/graphs/`
 
 [Add a summary of findings once the final experiment has been run.]
 
@@ -128,14 +129,17 @@ Generative AI was used in this project. **[Each member: confirm and edit this st
 is accurate for your own work, and follow the course AI policy.]**
 
 - **Model/company:** Claude, by Anthropic.
-- **Scope:** Claude helped with debugging and errors found in the local search script.
-Claude created JSONs with example data to use in testing.
-helped with the repository setup
+- **Scope:** Claude helped with debugging and errors found in the local search script. - Zach
+Claude created JSONs with example data to use in testing. - Zach
+helped with the repository setup - Zach
+helped with creation and debugging of experiments.py - Zach
+helped with learning matplotlib - Zach
+
 
 ## Repository Layout
 
 ```
-src/            brute_force.py, genetic.py, local_search.py, run_experiments.py
+src/            brute_force.py, genetic.py, local_search.py, experiments.py, common.py
 tests/          test_inputs/, expected_outputs/
 results/        raw_data/ (CSV), graphs/ (PNG)
 docs/           proposal.md, references.md
