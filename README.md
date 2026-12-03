@@ -33,8 +33,8 @@ optimum improve the solution?
 1. **Brute Force** (`src/brute_force/`): tries every one of the n! orderings, scores each by
    adding its n−1 transition costs, and keeps the cheapest. Guaranteed optimal, but it becomes
    impractical past about 10 songs (10! = 3,628,800 orderings). Time: O(n! · n).
-2. **Genetic Algorithm** (`src/genetic/`): *work in progress.* [Anderson: describe how a playlist
-   is represented, the fitness function, selection, crossover, mutation, and parameters.]
+2. **Genetic Algorithm** (`src/genetic/`): starts with a population of 80 random playlists, then it scores them based
+   on their transition costs, and overtime it repeatedly improves them through selection, crossover, and mutation. It also uses elitism to preserve the two best playlists and stops once it reaches 35 generations if improvement doesn't show. There is a maximum of 250 generations and a time of O(G * P * n), G is the generations, P is the population size, and n is the number of songs.
 3. **Local Search** (`src/local_search/`): starts from a random shuffle, repeatedly swaps two
    songs and keeps the swap only if total cost drops, and stops at a local optimum (no single
    swap helps). With restarts, it re-shuffles and repeats, keeping the best result. It is much
